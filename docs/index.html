@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  <link rel="icon" href="data:,">
+  /><title>Metric Drift • Decision lab</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <strong><i>〽</i> Metric Drift</strong
+      ><span class="desktop">Decision lab</span
+      ><button id="export">↓ Export audit</button>
+    </nav>
+  </header>
+  <main>
+    <div class="top">
+      <div>
+        <small>01 &nbsp; / &nbsp; PAYMENT INTELLIGENCE</small>
+        <h1>Can your agent trust revenue?</h1>
+        <p>Replay one decision with two definitions of sales.</p>
+      </div>
+      <button id="edit">＋ Load your data</button>
+    </div>
+    <div class="controls">
+      <label
+        >Payment feed<select id="feed">
+          <option>Checkout incident</option>
+          <option>Clean settlement</option>
+          <option>Refund storm</option>
+          <option>Webhook replay</option>
+          <option disabled>Custom CSV</option>
+        </select></label
+      >
+      <label
+        >Agent task<select id="mode">
+          <option value="campaign">Release campaign</option>
+          <option value="bonus">Approve team bonus</option>
+          <option value="forecast">Report sales target</option>
+        </select></label
+      >
+      <label
+        >Target · USD<input
+          id="limit"
+          value="1500"
+          inputmode="decimal"
+          maxlength="15"
+      /></label>
+      <button class="primary" id="play">▶ &nbsp; Run simulation</button>
+    </div>
+    <div role="alert" id="error"></div>
+    <div id="report">
+      <div class="grid">
+        <section>
+          <div class="row">
+            <h2>Revenue trace</h2>
+            <small id="count"></small>
+          </div>
+          <div class="numbers">
+            <div><em></em>Raw sum<b id="raw"></b></div>
+            <div><em class="green"></em>Net sales<b id="net"></b></div>
+            <div>Overstatement<b id="gap"></b></div>
+          </div>
+          <div id="chart"></div>
+          <div class="row">
+            <small>EVENT ORDER →</small><span id="target"></span>
+          </div>
+        </section>
+        <section class="agent">
+          <div class="row">
+            <h2>✧ &nbsp;Agent replay</h2>
+            <small>SIMULATION</small>
+          </div>
+          <p id="question"></p>
+          <div id="paths"></div>
+          <div aria-live="polite" id="verdict"></div>
+        </section>
+      </div>
+      <section id="zone">
+        <div>
+          <small>DECISION FLIP RANGE</small>
+          <h2 id="band"></h2>
+        </div>
+        <div>
+          <button id="inside">Test first flip</button>
+          <button id="outside">Test just above</button>
+        </div>
+      </section>
+      <section id="local" hidden>
+        <div class="row">
+          <h2>Local AI · Qwen 2.5</h2>
+          <button class="primary" id="ask">Ask Qwen</button>
+        </div>
+        <p>
+          Does revenue meet the target? Two independent model calls receive only
+          totals, target and task. The contract checks both answers.
+        </p>
+        <div id="answer" aria-live="polite"></div>
+      </section>
+      <p class="note">
+        Rule-based replay · No real actions. The agent proceeds when revenue
+        meets or exceeds the target.
+      </p>
+      <section>
+        <div class="row">
+          <h2>Follow the money</h2>
+          <button id="filter">Show exceptions</button>
+        </div>
+        <p id="why"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Contract rule</th>
+                <th>Raw</th>
+                <th>Net</th>
+                <th>Difference</th>
+              </tr>
+            </thead>
+            <tbody id="body"></tbody>
+          </table>
+        </div>
+        <div class="row">
+          <button id="prev">← Previous</button><span id="page"></span
+          ><button id="next">Next →</button>
+        </div>
+      </section>
+    </div>
+    <footer>
+      Metric Drift &nbsp; / &nbsp; Browser-only processing · Sample feeds are
+      synthetic
+    </footer>
+  </main>
+  <dialog id="modal">
+    <h2>Test a payment feed</h2>
+    <p>
+      Use a simple CSV with the exact header below. Each event needs an ID,
+      paid/refund/pending status and unsigned integer cents. Refunds need their
+      own IDs. Exact retries count once. Conflicting IDs stop the audit.
+    </p>
+    <input
+      type="file"
+      id="file"
+      accept=".csv,text/csv"
+      aria-label="Choose CSV"
+    /><textarea
+      id="data"
+      maxlength="50000"
+      rows="9"
+      aria-label="Payment events"
+    ></textarea>
+    <p id="issue" role="alert"></p>
+    <div class="row">
+      <button id="cancel">Cancel</button
+      ><button class="primary" id="apply">Audit feed →</button>
+    </div>
+  </dialog>
+  <script src="audit.js"></script>
+  <script src="app.js"></script>
+</html>
