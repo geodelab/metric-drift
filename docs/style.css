@@ -381,3 +381,44 @@ textarea {
   background: #fff1de;
   color: #923315;
 }
+#proof {
+  margin-top: 18px;
+  background: #112f36;
+  color: white;
+}
+#proof small,
+#partial {
+  color: #abf8d7;
+}
+#proof h2 {
+  margin: 10px 0;
+}
+#proof p,
+#steps label {
+  color: #d0e5e7;
+}
+#steps {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 15px;
+  align-items: center;
+  margin-top: 20px;
+}
+#step {
+  padding: 0;
+  accent-color: #72ebbd;
+  cursor: pointer;
+}
+#advance {
+  background: #abf8d7;
+  color: #12383e;
+}
+#partial {
+  letter-spacing: 0;
+  font-size: 19px;
+}
+@media (max-width: 650px) {
+  #steps {
+    grid-template-columns: 1fr;
+  }
+}

@@ -146,6 +146,7 @@ function render(animated = false) {
         : "Raw and net amounts agree.") +
       " — Refunds change sign. Pending payments and exact replays contribute zero.";
     chart(report);
+    showProof(report);
     const low = Math.max(1, report.safe.amount + 1),
       high = report.raw.amount;
     const setTarget = (c) => {
@@ -343,3 +344,52 @@ $("ask").onclick = async () => {
     $("ask").textContent = native ? "Ask Qwen" : "Run live AI";
   }
 };
+
+function showProof(r) {
+  const path = r.corrections;
+  $("steps").hidden = !path.length;
+  $("minimum").textContent = path.length
+    ? "Minimum to flip: " +
+      path.length +
+      " correction" +
+      (path.length === 1 ? "" : "s")
+    : "No reversal at this target";
+  $("basis").textContent = path.length
+    ? "Try one minimum set, largest impact first. This tests the decision only. Full reconciliation still matters."
+    : "Raw and net sales give the same decision. Try another target or feed.";
+  if (!path.length) return;
+  const step = $("step");
+  step.max = path.length;
+  step.value = 0;
+  function update() {
+    const i = Number(step.value),
+      e = path[i - 1],
+      total = e ? e.remaining : r.raw.amount;
+    $("partial").textContent =
+      usd(total) + " · " + (total >= r.target ? r.raw.action : r.safe.action);
+    $("detail").textContent = i
+      ? i +
+        " of " +
+        path.length +
+        " · Event " +
+        e.row +
+        " · " +
+        e.reason +
+        " subtracts " +
+        usd(e.cut) +
+        (i === path.length
+          ? ". Decision reversed. Full net " + usd(r.safe.amount) + "."
+          : ". Even the largest " +
+            (i === 1 ? "correction is" : "corrections are") +
+            " insufficient.")
+      : "Start with the raw sum. Target " + usd(r.target) + ".";
+    $("advance").textContent =
+      i === path.length ? "Reset replay" : "Next correction →";
+  }
+  step.oninput = update;
+  $("advance").onclick = () => {
+    step.value = (Number(step.value) + 1) % (path.length + 1);
+    update();
+  };
+  update();
+}

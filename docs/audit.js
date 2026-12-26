@@ -67,6 +67,23 @@ function simulate(csv, limit, mode) {
     changed: raw.met !== safe.met,
     drift: gross - net,
     effects,
+    corrections: minimumCorrections(effects, gross, net, target),
   };
 }
 if (typeof module !== "undefined") module.exports = { audit, simulate };
+
+// The largest k reductions bound every k-row selection from above.
+function minimumCorrections(effects, gross, net, target) {
+  if (gross < target || net >= target) return [];
+  const ranked = effects
+    .map((e, i) => ({ row: i + 1, reason: e.reason, cut: e.value - e.delta }))
+    .sort((a, b) => b.cut - a.cut);
+  const path = [];
+  let remaining = gross;
+  for (const e of ranked) {
+    remaining -= e.cut;
+    path.push({ ...e, remaining });
+    if (remaining < target) break;
+  }
+  return path;
+}

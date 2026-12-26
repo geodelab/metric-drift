@@ -20,3 +20,17 @@ for (let i = 1; i <= 500; i++) {
   assert.equal(r.drift, 3 * i);
 }
 console.log("Contract tests passed");
+for (let target = 1; target <= 2000; target++) {
+  const result = simulate(data, String(target), "campaign");
+  const path = result.corrections;
+  const costs = result.effects.map((e) => e.value - e.delta);
+  let best = Infinity;
+  for (let mask = 0; mask < 32; mask++) {
+    const subset = costs.filter((_, i) => mask & (1 << i));
+    if (result.raw.amount - subset.reduce((a, b) => a + b, 0) < result.target)
+      best = Math.min(best, subset.length);
+  }
+  assert.equal(path.length, Number.isFinite(best) ? best : 0);
+  if (path.length) assert(path.at(-1).remaining < result.target);
+}
+console.log("2,000 targets checked against 32 subsets each");

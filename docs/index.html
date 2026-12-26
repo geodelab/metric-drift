@@ -3,8 +3,9 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  <link rel="icon" href="data:,">
-  /><title>Metric Drift • Decision lab</title>
+  />
+  <link rel="icon" href="data:," />
+  <title>Metric Drift • Decision lab</title>
   <link rel="stylesheet" href="style.css" />
   <header>
     <nav>
@@ -76,6 +77,22 @@
           <div aria-live="polite" id="verdict"></div>
         </section>
       </div>
+      <section id="proof">
+        <small>DECISION FORENSICS</small>
+        <h2 id="minimum"></h2>
+        <p id="basis"></p>
+        <div id="steps">
+          <label
+            >Replay corrections<input
+              type="range"
+              min="0"
+              id="step"
+              value="0" /></label
+          ><strong id="partial"></strong>
+          <p id="detail" aria-live="polite"></p>
+          <button id="advance" class="primary">Next correction →</button>
+        </div>
+      </section>
       <section id="zone">
         <div>
           <small>DECISION FLIP RANGE</small>

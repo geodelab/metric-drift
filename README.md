@@ -2,6 +2,10 @@
 
 [Open the decision lab](https://geodelab.github.io/metric-drift/)
 
+[Watch the 54-second demo](https://geodelab.github.io/metric-drift/metric-drift-demo.mp4) · [Share a test case](https://github.com/geodelab/metric-drift/issues/new) using synthetic examples only.
+
+**Which corrections actually change the outcome?** The replay orders independent, nonnegative adjustments by descending effect. No other selection of k adjustments can beat the first k in that order. The first prefix that drops below target therefore uses the fewest adjustments. Ties may yield other valid answers. This proof assumes fixed event classifications and additive effects. Always reconcile the full feed. The tests compare that minimum with exhaustive subset search on the five-event example for 2,000 targets.
+
 Would you release a marketing campaign at $1,500 in sales? Five payment events add up to $1,950, but only $1,000 counts as settled net revenue. A refund changes sign ($400 difference), a pending payment adds $150, and a duplicate contributes $400.
 
 ## Try it in a minute
